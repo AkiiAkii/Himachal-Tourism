@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    ...
+</head>
+<body>
+
+    <!-- ALL YOUR CONTENT HERE -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Reach - Himachal Tourism</title>
+    <style>
+        :root {
+            --primary-blue: #003366;
+            --dark-active: #001a33;
+            --accent-blue: #007bff;
+        }
+
+        body { 
+            margin: 0; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #f4f4f4;
+            overflow-x: hidden;
+        }
+
+        /* --- SNOWFALL EFFECT --- */
+        #snow-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            background: linear-gradient(90deg, var(--primary-blue), #0056b3);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 5%; height: 75px; color: white; position: sticky; top: 0; z-index: 1000;
+        }
+        .nav-links { display: flex; list-style: none; margin: 0; padding: 0; align-items: center; }
+        .nav-item { padding: 25px 15px; cursor: pointer; font-size: 14px; font-weight: 500; text-decoration: none; color: white; transition: 0.3s; }
+        
+        /* Dark highlight for the active page */
+        .nav-item.active-link { background-color: var(--dark-active); font-weight: bold; }
+        
+        .btn-logout {
+            background: #ff4757; color: white; border: none; padding: 8px 15px;
+            border-radius: 5px; cursor: pointer; font-weight: bold; margin-left: 20px;
+        }
+
+        /* --- REACH PAGE CONTENT --- */
+        .reach-header { text-align: center; padding: 60px 20px; color: var(--primary-blue); font-size: 32px; font-weight: bold; position: relative; z-index: 2; }
+        
+        .reach-section {
+            display: flex; width: 100%; min-height: 15cm; background: white;
+            border-bottom: 2px solid #eee; align-items: center; position: relative; z-index: 2;
+        }
+        /* Alternate direction for every second section */
+        .reach-section:nth-child(even) { flex-direction: row-reverse; }
+
+        .reach-info { flex: 1; padding: 5%; line-height: 1.8; font-size: 18px; color: #333; }
+        .reach-info h2 { color: var(--primary-blue); font-size: 30px; margin-bottom: 20px; border-left: 6px solid var(--accent-blue); padding-left: 15px; }
+        .reach-img { flex: 1; height: 15cm; background-size: cover; background-position: center; }
+
+        /* --- FOOTER --- */
+        .footer { background: #222; color: #ccc; padding: 50px 8%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 50px; position: relative; z-index: 2; }
+        .footer-col h4 { color: white; margin-bottom: 25px; border-left: 4px solid var(--accent-blue); padding-left: 15px; }
+        .footer-col ul { list-style: none; padding: 0; }
+        .footer-col li { margin-bottom: 12px; }
+        .footer-bottom { background: #111; text-align: center; color: #666; padding: 20px; font-size: 14px; position: relative; z-index: 2; }
+    </style>
+</head>
+<body>
+
+    <canvas id="snow-canvas"></canvas>
+
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="index.html" class="nav-item">Home</a></li>
+            <li><a href="reach.html" class="nav-item active-link">How to Reach</a></li>
+            <li id="user-greeting" style="color: #ffcc00; font-weight: bold; margin-left:20px;"></li>
+            <li><button class="btn-logout" onclick="logout()">Logout</button></li>
+        </ul>
+        <div style="font-weight: bold; font-size: 24px;">HIMACHAL TOURISM</div>
+    </nav>
+
+    <div class="reach-header" id="welcome-text">
+        Welcome !! How to Reach Himachal Devbhumi
+    </div>
+
+    <div class="reach-section">
+        <div class="reach-info">
+            <h2>Reach by Train</h2>
+            <p>Himachal Pradesh is home to the legendary <b>Kalka-Shimla Railway</b>, a UNESCO World Heritage site. This narrow-gauge track climbs from 656 meters to 2,076 meters, passing through 103 tunnels and over 800 bridges. For those heading to the Kangra Valley, the <b>Pathankot to Jogindernagar</b> line offers a mesmerizing view of the Dhauladhar ranges. If you prefer high-speed broad gauge trains, the <b>Vande Bharat Express</b> runs directly from New Delhi to Una Himachal, making the mountains more accessible than ever before.</p>
+        </div>
+        <div class="reach-img" style="background-image: url('https://media.istockphoto.com/id/610948008/photo/train-goes-over-bridge.jpg?s=612x612&w=0&k=20&c=2npsWTS7adaau_MaU1WhoDkxtnfEVFEDXoyludSS0SM=');"></div>
+    </div>
+
+    <div class="reach-section">
+        <div class="reach-info">
+            <h2>Reach by Air</h2>
+            <p>Traveling by air is the fastest way to witness the majesty of the Himalayas. The state has three key operational airports:
+            <ul>
+                <li><b>Gaggal Airport (Dharamshala):</b> The largest and most active airport, perfect for visiting Mcleodganj and the Kangra Valley.</li>
+                <li><b>Bhuntar Airport (Kullu):</b> Your gateway to Manali, Kasol, and the Great Himalayan National Park.</li>
+                <li><b>Jubbarhatti Airport (Shimla):</b> Perched on a hilltop, it offers spectacular views as you land near the capital city.</li>
+            </ul>
+            Flights are primarily operated by Alliance Air and Indigo from major hubs like Delhi and Chandigarh.</p>
+        </div>
+        <div class="reach-img" style="background-image: url('https://media.istockphoto.com/id/940108440/photo/the-plane-stands-with-the-tunnel-at-the-airport.jpg?s=612x612&w=0&k=20&c=ZzI6Qw2vMRsdJNu3Z3CRjwC7O8F8LAoo02Qt11nx948=');"></div>
+    </div>
+
+    <div class="reach-section">
+        <div class="reach-info">
+            <h2>Reach by Road (HRTC)</h2>
+            <p>The roads are the true veins of Himachal. The <b>Himachal Road Transport Corporation (HRTC)</b> provides reliable connectivity even to the most treacherous terrains like Spiti Valley and Lahaul. For tourists, the 'Himsuta' Volvo and Scania buses offer a luxury experience from Delhi, Chandigarh, and Shimla. Driving through the <b>Atal Tunnel</b> at Rohtang is a modern marvel, cutting travel time significantly. Whether you take a public bus or a private cab, the winding roads of the Himalayas offer an adventure at every turn.</p>
+        </div>
+        <div class="reach-img" style="background-image: url('https://media.istockphoto.com/id/1962437797/photo/businesswoman-uses-her-phone-while-traveling-by-public-transport-or-walking-within-a-15.jpg?s=612x612&w=0&k=20&c=Rk9GsKPVbIsKgFWdWdm_-h7FerQ-QkdmCGc9WamT5_Q=');"></div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-col">
+            <h4>Information</h4>
+            <p>Explore the majestic mountains responsibly. Always carry motion-sickness medicine if traveling by road, as the curves can be sharp.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Safety Tips</h4>
+            <ul>
+                <li>✔ Check weather alerts before travel.</li>
+                <li>✔ Book HRTC Volvos in advance via the app.</li>
+                <li>✔ Use licensed mountain drivers only.</li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Contact HQ</h4>
+            <p>Email: info@hptourism.gov.in</p>
+            <p>Phone: +91-177-2625864</p>
+        </div>
+    </footer>
+    <div class="footer-bottom">&copy; 2026 Department of Tourism, Himachal Pradesh.</div>
+
+    <script>
+        // Check if user is logged in
+        window.onload = function() {
+            const user = localStorage.getItem('u');
+            if(!user) {
+                // If not logged in, send back to index.html
+                window.location.href = "index.html";
+            } else {
+                document.getElementById('user-greeting').innerText = `Welcome ${user} to Himachal Tourism`;
+                document.getElementById('welcome-text').innerText = `Welcome ${user} !! How to Reach Himachal Devbhumi`;
+            }
+        };
+
+        function logout() {
+            // Logout logic: send back to index.html
+            window.location.href = "index.html";
+        }
+
+        // SNOWFALL ENGINE
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let snows = [];
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resize);
+        resize();
+
+        function createSnow() {
+            for(let i=0; i<100; i++) snows.push({ x: Math.random()*canvas.width, y: Math.random()*canvas.height, r: Math.random()*3+1 });
+        }
+        function drawSnow() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = 'white';
+            ctx.beginPath();
+            for(let p of snows) {
+                ctx.moveTo(p.x, p.y);
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+                p.y += 1 + p.r/2;
+                if(p.y > canvas.height) p.y = -10;
+            }
+            ctx.fill();
+            requestAnimationFrame(drawSnow);
+        }
+        createSnow();
+        drawSnow();
+    </script>
+</body>
+</html>
+</body>
+</html>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login - Himachal Tourism</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Segoe UI;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#003366,#007bff);
+}
+
+.box{
+    background:#fff;
+    padding:40px;
+    border-radius:15px;
+    width:320px;
+    text-align:center;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#003366;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+a{display:block;margin-top:10px}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>Login</h2>
+
+<input id="user" placeholder="Username">
+<input id="pass" type="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+<a href="signup.html">Create Account</a>
+
+<p id="msg"></p>
+</div>
+
+<script>
+function login(){
+    const u = document.getElementById("user").value;
+    const p = document.getElementById("pass").value;
+
+    if(!u || !p){
+        alert("Fill all fields");
+        return;
+    }
+
+    const saved = localStorage.getItem("user_" + u);
+
+    if(saved && saved === p){
+        localStorage.setItem("loggedUser", u);
+        window.location.href = "index.html";
+    } else {
+        alert("Invalid credentials");
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    ...
+</head>
+<body>
+
+    <!-- ALL YOUR CONTENT HERE -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Popular Destinations - Panda's Travel</title>
+    <style>
+        :root {
+            --primary-blue: #003366;
+            --accent-blue: #007bff;
+            --snow-white: #f0f8ff;
+            --gold: #ffcc00;
+            --dark: #0a192f;
+            --glass: rgba(255, 255, 255, 0.9);
+        }
+
+        body { 
+            margin: 0; 
+            font-family: 'Segoe UI', Roboto, sans-serif; 
+            background: linear-gradient(to bottom, #e6effd, #ffffff);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        #snow-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* --- NAVBAR (Matching Main) --- */
+        .navbar {
+            background: linear-gradient(90deg, var(--primary-blue), #0056b3);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 5%; height: 80px; color: white; position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .logo { font-weight: bold; font-size: 24px; color: white; text-decoration: none; }
+        .nav-links { display: flex; list-style: none; gap: 25px; align-items: center; }
+        .nav-item { color: white; text-decoration: none; font-weight: 500; font-size: 15px; }
+        .nav-item:hover { color: var(--gold); }
+
+        /* --- HERO SECTION --- */
+        .dest-hero {
+            height: 50vh;
+            background: url('https://media.istockphoto.com/id/1407446031/photo/shimla-cityscape-aerial-view.jpg?s=612x612&w=0&k=20&c=guMRhMTvonzYdYzucylviaCoRrtAgvwNd9ML2NBso0A=') center/cover;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; color: white;
+            position: relative;
+        }
+        .dest-hero::after { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.4); }
+        .hero-content { position: relative; z-index: 10; }
+        .hero-content h1 { font-size: 3.5rem; margin-bottom: 10px; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+
+        /* --- MAIN CONTENT LAYOUT --- */
+        .container { max-width: 1200px; margin: 50px auto; padding: 0 20px; display: grid; grid-template-columns: 280px 1fr; gap: 40px; }
+
+        /* Sticky Sidebar */
+        .sidebar { position: sticky; top: 120px; height: fit-content; background: white; padding: 25px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .sidebar h3 { font-size: 18px; margin-bottom: 20px; color: var(--primary-blue); border-bottom: 2px solid var(--gold); display: inline-block; }
+        .side-link { display: block; padding: 12px 0; color: #555; text-decoration: none; font-weight: 500; border-bottom: 1px solid #eee; transition: 0.3s; }
+        .side-link:hover { color: var(--accent-blue); padding-left: 10px; }
+
+        /* Destination Sections */
+        .dest-section { margin-bottom: 80px; scroll-margin-top: 100px; }
+        .section-header { margin-bottom: 30px; }
+        .section-header h2 { font-size: 2.2rem; color: var(--primary-blue); margin-bottom: 10px; }
+        .section-header p { color: #666; line-height: 1.6; font-size: 1.1rem; }
+
+        /* Cards Grid */
+        .spots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .spot-card { 
+            background: var(--glass); 
+            border-radius: 15px; 
+            overflow: hidden; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            border: 1px solid rgba(255,255,255,0.8);
+        }
+        .spot-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .spot-img { height: 200px; width: 100%; object-fit: cover; }
+        .spot-info { padding: 20px; }
+        .rating { color: var(--gold); font-weight: bold; font-size: 14px; margin-bottom: 5px; display: block; }
+        .spot-info h4 { margin: 5px 0; color: var(--primary-blue); }
+        .spot-info p { font-size: 13px; color: #666; line-height: 1.5; }
+        .tag { display: inline-block; background: #eef4ff; color: var(--accent-blue); padding: 3px 10px; border-radius: 5px; font-size: 11px; font-weight: bold; margin-top: 10px; }
+
+        /* --- FOOTER (Matching Main) --- */
+        .footer { background: var(--dark); color: #d1d5db; padding: 80px 5% 40px 5%; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; border-top: 5px solid var(--gold); }
+        .footer-col h3 { color: white; margin-bottom: 25px; font-size: 18px; }
+        .footer-links { list-style: none; padding: 0; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: #adb5bd; text-decoration: none; font-size: 14px; transition: 0.3s; }
+        .footer-links a:hover { color: var(--gold); padding-left: 5px; }
+
+        @media (max-width: 900px) {
+            .container { grid-template-columns: 1fr; }
+            .sidebar { display: none; }
+            .dest-hero h1 { font-size: 2.5rem; }
+        }
+
+        
+    </style>
+</head>
+<body>
+
+    <canvas id="snow-canvas"></canvas>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">HIMACHAL</a>
+        <ul class="nav-links">
+            <li><a href="index.html" class="nav-item">Home</a></li>
+            <li><a href="popular-destination.html" class="nav-item" style="color:var(--gold)">Destinations</a></li>
+            <li><a href="reach.html" class="nav-item">Reach Us</a></li>
+        </ul>
+    </nav>
+
+    <header class="dest-hero">
+        <div class="hero-content">
+            <h1>Popular Destinations</h1>
+            <p>Explore the heart of the Himalayas, from colonial Shimla to the rugged Spiti.</p>
+            
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <h3>Quick Access</h3>
+            <a href="#shimla" class="side-link">The Queen of Hills</a>
+            <a href="#manali" class="side-link">The Adventure Hub</a>
+            <a href="#dharamshala" class="side-link">Little Lhasa</a>
+            <a href="#valleys" class="side-link">Mystical Valleys</a>
+            <a href="#heritage" class="side-link">Heritage Sites</a>
+        </aside>
+
+        <main>
+            <!-- SHIMLA SECTION -->
+            <section id="shimla" class="dest-section">
+                <div class="section-header">
+                    <h2>Shimla: The Queen of Hills</h2>
+                    <p>Capital of Himachal, celebrated for its colonial charm and neo-Gothic architecture. A historical gem nestled in the hills.</p>
+                </div>
+                <div class="spots-grid">
+                    <div class="spot-card">
+                        <img src="https://media.istockphoto.com/id/1302812212/photo/shimla.jpg?s=2048x2048&w=is&k=20&c=MBXBzv84zzgOluPTpj8RBm9mOE3Sfojc0OEjCOuYMuE=" class="spot-img">
+                        <div class="spot-info">
+                            <span class="rating">★ 4.6 (4.2K)</span>
+                            <h4>The Mall Road</h4>
+                            <p>The heart of the city, perfect for evening strolls and local shopping.</p>
+                            <span class="tag">NOTABLE STREET</span>
+                        </div>
+                    </div>
+                    <div class="spot-card">
+                        <img src="https://media.istockphoto.com/id/1577945069/photo/christ-church-is-located-in-shimla-himachal-pradesh-india.jpg?s=612x612&w=0&k=20&c=9166vu3NcNrLK8Lt0HBebDbWxXVIugn3NmYpXaV7aIY=" class="spot-img">
+                        <div class="spot-info">
+                            <span class="rating">★ 4.6 (22.3K)</span>
+                            <h4>Christ Church</h4>
+                            <p>Second oldest church in North India, located on the majestic Ridge.</p>
+                            <span class="tag">HISTORIC SITE</span>
+                        </div>
+                    </div>
+                    <div class="spot-card">
+                        <img src="https://media.istockphoto.com/id/2217229520/photo/jakhu-temple-in-shimla.jpg?s=612x612&w=0&k=20&c=UuoZ_cx5R8V5RBmQ8a9cu7il625QcwaCaqSsjLgLQUE=" class="spot-img">
+                        <div class="spot-info">
+                            <span class="rating">★ 4.8 (23.1K)</span>
+                            <h4>Jakhu Temple</h4>
+                            <p>Home to the world's tallest Hanuman statue with panoramic views.</p>
+                            <span class="tag">SPIRITUAL TREK</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MANALI SECTION -->
+            <section id="manali" class="dest-section">
+                <div class="section-header">
+                    <h2>Manali: The Adventure Hub</h2>
+                    <p>A paradise for nature lovers and thrill-seekers. Gateway to high-altitude passes and alpine meadows.</p>
+                </div>
+                <div class="spots-grid">
+                    <div class="spot-card">
+                        <img src="https://media.istockphoto.com/id/1257423909/photo/a-landscape-involving-snow-capped-valley-with-pine-trees-and-mountains-paragliding-going-on.jpg?s=612x612&w=0&k=20&c=U_UOYacQOQpkQ8uAUzZn4KLVn0BQwGlTO_Iov12VCBc=" class="spot-img">
+                        <div class="spot-info">
+                            <h4>Solang Valley</h4>
+                            <p>Renowned for paragliding, skiing, and zorbing in open meadows.</p>
+                            <span class="tag">ADVENTURE SPORTS</span>
+                        </div>
+                    </div>
+                    <div class="spot-card">
+                        <img src="https://media.istockphoto.com/id/1202864637/photo/hadimba-temple.jpg?s=612x612&w=0&k=20&c=fLCGYsz9upAQfsWmQ4EfhsbjW0djj3CzTY74Q_H-fnM=" class="spot-img">
+                        <div class="spot-info">
+                            <span class="rating">★ 4.6 (47.8K)</span>
+                            <h4>Hadimba Temple</h4>
+                            <p>Ancient wooden temple set amidst a dense cedar (Dhugri) forest.</p>
+                            <span class="tag">ANCIENT HERITAGE</span>
+                        </div>
+                    </div>
+                    <div class="spot-card">
+                        <img src="https://media.istockphoto.com/id/2171697109/photo/old-manali-view.jpg?s=612x612&w=0&k=20&c=_7Q44CoHa3WZ_xBefeIaEVdSVJ02ozDzLulaLVJL6d4=" class="spot-img">
+                        <div class="spot-info">
+                            <h4>Old Manali</h4>
+                            <p>Known for its laid-back cafes and vibrant backpacker culture.</p>
+                            <span class="tag">VIBEY CAFE HUB</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DHARAMSHALA SECTION -->
+            <section id="dharamshala" class="dest-section">
+                <div class="section-header">
+                    <h2>Dharamshala & McLeod Ganj</h2>
+                    <p>The "Little Lhasa" of India, spiritual home of the Dalai Lama and Tibetan culture.</p>
+                </div>
+                <div class="spots-grid">
+                    <div class="spot-card">
+                        <img src="https://media.istockphoto.com/id/1161087715/photo/dalai-lamas-temple.jpg?s=612x612&w=0&k=20&c=04dInCwiYdzxDqVAGGMJvmva8pFE7I4rWqDmbAH7HFo=" class="spot-img">
+                        <div class="spot-info">
+                            <span class="rating">★ 4.7 (6.3K)</span>
+                            <h4>Dalai Lama Temple</h4>
+                            <p>Residence of the Dalai Lama and primary site for Buddhist pilgrims.</p>
+                            <span class="tag">MONASTERY</span>
+                        </div>
+                    </div>
+                    <div class="spot-card">
+                        <img src="https://media.istockphoto.com/id/1257690071/photo/waterfall-in-mcleodganj.jpg?s=612x612&w=0&k=20&c=jUzwxm9oi-dk-u_BSF5lHtgTSd3h9AfKqOCIJAj-hv8=" class="spot-img">
+                        <div class="spot-info">
+                            <h4>Bhagsu Waterfall</h4>
+                            <p>A scenic spot perfect for a short hike and natural spring dips.</p>
+                            <span class="tag">NATURE WALK</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- OFFBEAT & VALLEYS -->
+            <section id="valleys" class="dest-section">
+                <div class="section-header">
+                    <h2>Mystical Valleys & Escapes</h2>
+                    <p>From the cold deserts of Spiti to the trout-filled waters of Tirthan.</p>
+                </div>
+                <div class="spots-grid">
+                    <div class="spot-card">
+                        <div class="spot-info">
+                            <h4>Spiti Valley</h4>
+                            <p>Key Monastery, Chandratal Lake, and the world's highest post office.</p>
+                            <span class="tag">LITTLE TIBET</span>
+                        </div>
+                    </div>
+                    <div class="spot-card">
+                        <div class="spot-info">
+                            <h4>Tirthan Valley</h4>
+                            <p>Ideal for trout fishing and exploring Great Himalayan National Park.</p>
+                            <span class="tag">ECO-TOURISM</span>
+                        </div>
+                    </div>
+                    <div class="spot-card">
+                        <div class="spot-info">
+                            <h4>Bir Billing</h4>
+                            <p>The paragliding capital of India with breathtaking aerial views.</p>
+                            <span class="tag">AERIAL ADVENTURE</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-col">
+            <h3 style="color: var(--gold);">PANDA'S TRAVEL 🐼</h3>
+            <p>Exploring Himachal Pradesh with soul and sustainability. All your travel needs in one place.</p>
+        </div>
+        <div class="footer-col">
+            <h3>Policies</h3>
+            <ul class="footer-links">
+                <li><a href="#">Plastic Waste Policy</a></li>
+                <li><a href="#">Permit Guidelines</a></li>
+                <li><a href="#">Terms & Conditions</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h3>Contact Support</h3>
+            <ul class="footer-links" style="color:#adb5bd; font-size: 14px;">
+                <li>📍 Mall Road, Shimla</li>
+                <li>📞 1800-123-4567</li>
+                <li>✉️ support@hp-tourism.com</li>
+            </ul>
+        </div>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let snows = [];
+        function res() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.onresize = res; res();
+        for(let i=0; i<70; i++) snows.push({x:Math.random()*canvas.width, y:Math.random()*canvas.height, r:Math.random()*3+1, s:Math.random()*1+0.5});
+        function drw() {
+            ctx.clearRect(0,0,canvas.width,canvas.height); ctx.fillStyle="white"; ctx.beginPath();
+            for(let p of snows){ ctx.moveTo(p.x,p.y); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); p.y+=p.s; if(p.y>canvas.height) p.y=-10; }
+            ctx.fill(); requestAnimationFrame(drw);
+        }
+        drw();
+    </script>
+</body>
+</html>
+</body>
+</html>
+</body>
+</html>
